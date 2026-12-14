@@ -1,0 +1,31 @@
+{
+  "name": "salt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "build:vds": "bash deploy/publish.sh",
+    "build:pages": "bash deploy/build-pages.sh",
+    "start": "node .output/server/index.mjs"
+  },
+  "dependencies": {
+    "nuxt": "^3.16.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@nuxtjs/storybook": "^9.0.1",
+    "@storybook/addon-docs": "^9.1.2",
+    "storybook": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}
