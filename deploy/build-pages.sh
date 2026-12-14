@@ -7,10 +7,14 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-if [[ -s "${NVM_DIR:-$HOME/.nvm}/nvm.sh" ]]; then
-  # shellcheck disable=SC1091
-  . "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
-  nvm use 22 >/dev/null
+# На GitHub Actions Node уже ставит actions/setup-node.
+# nvm нужен только локально, если в PATH ещё нет Node 22.
+if ! node -v 2>/dev/null | grep -q '^v22\.'; then
+  if [[ -s "${NVM_DIR:-$HOME/.nvm}/nvm.sh" ]]; then
+    # shellcheck disable=SC1091
+    . "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
+    nvm use 22 >/dev/null
+  fi
 fi
 
 echo "Сборка Storybook…"
